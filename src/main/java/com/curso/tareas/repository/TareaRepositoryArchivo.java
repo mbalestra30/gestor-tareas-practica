@@ -14,6 +14,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
+// Sin anotación: Spring no la usa. La guardamos de la charla 1; en la próxima la reemplaza una base de datos.
 public class TareaRepositoryArchivo implements TareaRepository {
 
     private final Path archivo;

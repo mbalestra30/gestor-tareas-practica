@@ -1,78 +1,97 @@
 # Gestor de tareas: práctica de la ruta de Java
 
-¡Bienvenido! Este es el proyecto que vamos a construir charla a charla, aplicando lo que vieron en los cursos:
-un gestor de tareas en consola. Hoy, **charla 1**: fundamentos de Java, POO, colecciones y Git.
+Este es el proyecto que vamos construyendo charla a charla. En la **charla 1** hicimos un gestor de tareas
+en consola, con un menú y capas (service y repository).
+
+Hoy, **charla 2**: el mismo gestor, pero como una **API web** con **Spring Boot**. El menú de consola se va,
+y en su lugar las tareas se manejan desde el navegador.
 
 ## Qué necesitás
 
 - JDK 17 o superior
-- IntelliJ IDEA (trae Maven incluido)
-- Una cuenta de GitHub (si no tenés, creala gratis en [github.com/signup](https://github.com/signup))
+- IntelliJ IDEA
+- Tu fork de este repositorio (lo hicimos en la charla 1). Si no lo tenés, mirá [Si no tenés fork](#si-no-tenés-fork).
+
+No hace falta instalar Maven: el proyecto trae `mvnw`, que lo descarga solo.
+
+## Qué cambió desde la charla 1
+
+Partimos de la solución de la charla 1 (los 5 ejercicios resueltos) y le agregamos Spring Boot:
+
+| Qué | Para qué |
+|---|---|
+| `pom.xml` con Spring Boot, el starter web y Swagger | Que el proyecto sea una aplicación web |
+| `GestorTareasApplication` | Reemplaza al `Main`: al darle ▶ levanta un servidor en `http://localhost:8080` |
+| Se borró el `Main` con el menú | Ya no usamos la consola |
+| `@Service` en `TareaService` y `@Repository` en `TareaRepositoryEnMemoria` | Spring crea esos objetos solo (ya no hacemos `new`) |
+| `@ResponseStatus(NOT_FOUND)` en `TareaNoEncontradaException` | Si una tarea no existe, la API responde **404** |
+| `InicioController` | Un ejemplo de controller: responde en `http://localhost:8080` |
+| `application.properties` | La configuración de la app (puerto, Swagger) |
 
 ## Cómo empezar
 
-### 1. Hacé un fork
+### 1. Traé la rama `charla2` a tu proyecto
 
-Un **fork** es una copia de este repositorio en **tu** cuenta de GitHub. Ahí vas a subir tus ejercicios.
+Tu fork solo tiene la rama `charla1`. La `charla2` está en el repositorio original, así que hay que traerla.
 
-1. Arriba a la derecha de esta página, apretá **Fork**.
-2. Dejá todo como está y apretá **Create fork**.
-3. Ahora estás en `github.com/<tu-usuario>/gestor-tareas-practica`: ese repo es tuyo.
-
-### 2. Cloná tu fork en IntelliJ
-
-1. En **tu** fork, apretá el botón verde **Code** y copiá la URL (termina en `.git`).
-2. En IntelliJ: **File → New → Project from Version Control** (o **Clone Repository** en la pantalla de bienvenida).
-3. Pegá la URL, elegí una carpeta y apretá **Clone**. Si pregunta "Trust project?", apretá **Trust Project**.
-4. Esperá a que IntelliJ termine de cargar (la barra de abajo deja de moverse).
-
-### 3. Creá tu rama
-
-Arriba, al lado del nombre del proyecto, dice **charla1 ⌄**. Hacé clic → **New Branch...** → escribí
-`charla1-ejercicios` → **Create**. O en la terminal de IntelliJ (**Alt+F12**):
+1. Abrí en IntelliJ el proyecto de la charla 1 (el clon de tu fork).
+2. Si tenés cambios sin guardar en git, hacé un commit antes (**Ctrl+K**).
+3. Abrí la terminal de IntelliJ (**Alt+F12**) y escribí estos 3 comandos, **uno por uno**:
 
 ```bash
-git switch -c charla1-ejercicios
+git remote add upstream https://github.com/mbalestra30/gestor-tareas-practica.git
+git fetch upstream
+git switch -c charla2-ejercicios upstream/charla2
 ```
 
-### 4. Corré el programa
+- El primero le dice a git dónde está el repositorio original (lo llamamos `upstream`).
+  Si responde `remote upstream already exists`, no pasa nada: seguí con el siguiente.
+- El segundo descarga las ramas del original.
+- El tercero crea **tu** rama `charla2-ejercicios`, a partir de `charla2`. Ahí vas a trabajar.
 
-Abrí `src/main/java/com/curso/tareas/Main.java` y apretá el ▶ verde al lado de `main`.
-Abajo tiene que aparecer el menú.
+4. Si IntelliJ muestra un cartel **Load Maven Project**, apretalo. Esperá a que termine de descargar
+   (la barra de abajo deja de moverse; la primera vez tarda un par de minutos).
 
-### 5. Hacé los ejercicios
+### 2. Corré la aplicación
 
-Seguí [EJERCICIOS.md](EJERCICIOS.md), paso a paso. Al terminar cada ejercicio, hacé un commit:
+1. Abrí `src/main/java/com/curso/tareas/GestorTareasApplication.java` y apretá el ▶ verde al lado de `main`.
+2. Abajo aparece mucho texto. Cuando veas `Started GestorTareasApplication`, ya está corriendo.
+3. En el navegador, entrá a **http://localhost:8080**. Tiene que decir "¡La API del gestor de tareas está funcionando!".
+4. Entrá a **http://localhost:8080/swagger-ui.html**: ahí vas a probar la API.
+
+Para frenarla, apretá el cuadrado rojo ■ de arriba. **Cada vez que cambies código, frená y volvé a darle ▶.**
+
+> Si aparece `Port 8080 was already in use`, es que la app ya estaba corriendo: frená la anterior con ■.
+
+### 3. Hacé los ejercicios
+
+Seguí [EJERCICIOS.md](EJERCICIOS.md), paso a paso. Al terminar cada ejercicio, hacé un commit.
+
+### 4. Subí tu trabajo a tu fork
 
 ```bash
-git add .
-git commit -m "Ejercicio 1: menú con do-while y switch"
+git push -u origin charla2-ejercicios     # la primera vez; después alcanza con git push
 ```
 
-### 6. Subí tu trabajo a tu fork
+Y pasale al tutor el link: `https://github.com/<tu-usuario>/gestor-tareas-practica/tree/charla2-ejercicios`
 
-```bash
-git push -u origin charla1-ejercicios     # la primera vez; después alcanza con git push
-```
+## Si no tenés fork
 
-En IntelliJ también podés hacerlo con **Ctrl+Shift+K → Push**.
-
-Si querés que el tutor vea tu trabajo, pasale el link de tu fork:
-`https://github.com/<tu-usuario>/gestor-tareas-practica/tree/charla1-ejercicios`
+1. Arriba a la derecha de esta página, apretá **Fork** → **Create fork**.
+2. En tu fork, botón verde **Code** → copiá la URL.
+3. En IntelliJ: **File → New → Project from Version Control**, pegá la URL y **Clone**.
+4. Seguí desde el paso 1 de [Cómo empezar](#cómo-empezar), punto 3.
 
 ## ¿Te trabaste?
 
-La solución está en **este** repositorio (el original), en la rama `charla1-solucion`:
-
-1. Arriba a la izquierda, abrí el desplegable de ramas (dice `charla1`) y elegí `charla1-solucion`.
-2. Entrá a **Commits**: hay un commit por ejercicio.
-3. Hacé clic en el del ejercicio: el mensaje lista los pasos y en verde está el código que se agrega.
-
-Primero intentalo vos; mirá la solución para destrabarte.
+La solución está en este repositorio (el original), en la rama `charla2-solucion`: entrá a **Commits** y
+abrí el del ejercicio. En verde está el código que se agrega. Primero intentalo vos.
 
 ## Ramas de este repositorio
 
 | Rama | Qué tiene |
 |---|---|
-| `charla1` | El punto de partida |
-| `charla1-solucion` | La solución: un commit por ejercicio |
+| `charla1` | Punto de partida de la charla 1 (consola) |
+| `charla1-solucion` | Solución de la charla 1: un commit por ejercicio |
+| `charla2` | Punto de partida de la charla 2: Spring Boot ya configurado |
+| `charla2-solucion` | Solución de la charla 2: un commit por ejercicio |

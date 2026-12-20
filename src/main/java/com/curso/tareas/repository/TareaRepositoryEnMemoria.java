@@ -1,6 +1,7 @@
 package com.curso.tareas.repository;
 
 import com.curso.tareas.model.Tarea;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -8,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+// @Repository: esta es la implementación que usa Spring (las tareas se borran al reiniciar la app)
+@Repository
 public class TareaRepositoryEnMemoria implements TareaRepository {
 
     private final Map<Long, Tarea> tareas = new HashMap<>();

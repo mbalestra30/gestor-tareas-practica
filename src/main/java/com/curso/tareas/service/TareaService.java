@@ -2,13 +2,17 @@ package com.curso.tareas.service;
 
 import com.curso.tareas.model.Tarea;
 import com.curso.tareas.repository.TareaRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+// @Service: Spring crea este objeto solo y se lo pasa a quien lo necesite (ya no hacemos new)
+@Service
 public class TareaService {
 
     private final TareaRepository repository;
 
+    // Spring ve que necesita un TareaRepository y le pasa el que tiene @Repository
     public TareaService(TareaRepository repository) {
         this.repository = repository;
     }
