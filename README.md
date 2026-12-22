@@ -46,6 +46,7 @@ git switch -c charla2-ejercicios upstream/charla2
 
 - El primero le dice a git dónde está el repositorio original (lo llamamos `upstream`).
   Si responde `remote upstream already exists`, no pasa nada: seguí con el siguiente.
+- Tu `origin` no cambia: **`origin` es tu fork** (ahí subís lo tuyo) y **`upstream` es el repo del curso** (de ahí traés la rama).
 - El segundo descarga las ramas del original.
 - El tercero crea **tu** rama `charla2-ejercicios`, a partir de `charla2`. Ahí vas a trabajar.
 
